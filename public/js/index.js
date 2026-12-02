@@ -544,3 +544,79 @@ async function iniciarTasaDia() {
 }
 
 document.addEventListener('DOMContentLoaded', iniciarTasaDia);
+
+/* ----------------------------------------------------------------------------
+   Portada: paisajes que cambian solos
+   ------------------------------------------------------------------------- */
+
+const INTERVALO_PAISAJES = 7000;
+
+/**
+ * Cambia la foto de fondo cada 7 segundos con un fundido. Cada foto se
+ * descarga justo antes de mostrarse (data-src), así la primera carga sigue
+ * siendo ligera. Se detiene si la pestaña no está visible, con el botón de
+ * pausa, y no avanza solo con "reducir movimiento".
+ */
+function iniciarPaisajes() {
+    const fotos = [...document.querySelectorAll('#portada-fotos .portada-foto')];
+    const puntos = document.getElementById('portada-puntos');
+    const nombre = document.getElementById('portada-lugar-nombre');
+    const pausa = document.getElementById('portada-pausa');
+    if (fotos.length < 2 || !puntos) return;
+
+    let actual = 0;
+    let temporizador = null;
+    let pausado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const cargar = (img) => new Promise((resolver) => {
+        if (!img.dataset.src) return resolver();
+        img.onload = img.onerror = () => resolver();
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+    });
+
+    puntos.innerHTML = fotos.map((img, i) =>
+        `<button type="button" aria-label="Ver ${escaparHtml(img.dataset.lugar)}"${i === 0 ? ' class="activo"' : ''}></button>`).join('');
+
+    async function mostrar(indice) {
+        const siguiente = (indice + fotos.length) % fotos.length;
+        if (siguiente === actual) return;
+        await cargar(fotos[siguiente]);
+        fotos[actual].classList.remove('activa');
+        fotos[siguiente].classList.add('activa');
+        puntos.children[actual].classList.remove('activo');
+        puntos.children[siguiente].classList.add('activo');
+        nombre.textContent = fotos[siguiente].dataset.lugar;
+        nombre.classList.remove('cambiando');
+        void nombre.offsetWidth;   // reinicia la animación del nombre
+        nombre.classList.add('cambiando');
+        actual = siguiente;
+        cargar(fotos[(actual + 1) % fotos.length]);   // precarga la próxima
+    }
+
+    function programar() {
+        clearInterval(temporizador);
+        if (!pausado && !document.hidden) temporizador = setInterval(() => mostrar(actual + 1), INTERVALO_PAISAJES);
+    }
+
+    puntos.addEventListener('click', (e) => {
+        const boton = e.target.closest('button');
+        if (!boton) return;
+        mostrar([...puntos.children].indexOf(boton));
+        programar();
+    });
+    pausa.setAttribute('aria-pressed', String(pausado));
+    pausa.addEventListener('click', () => {
+        pausado = !pausado;
+        pausa.setAttribute('aria-pressed', String(pausado));
+        pausa.setAttribute('aria-label', pausado ? 'Seguir con los paisajes' : 'Pausar los paisajes');
+        programar();
+    });
+    document.addEventListener('visibilitychange', programar);
+
+    // La segunda foto se descarga cuando la página ya terminó de cargar.
+    window.addEventListener('load', () => cargar(fotos[1]), { once: true });
+    programar();
+}
+
+document.addEventListener('DOMContentLoaded', iniciarPaisajes);

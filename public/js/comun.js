@@ -1227,7 +1227,9 @@ function crearTarjetaOpinion(resena) {
 const SELECTOR_APARICION = [
     '.rejilla-tarjetas > *', '.combos-lista > *', '.servicios > *', '.experiencias > *',
     '.pasos-inicio > *', '.opiniones > *', '.beneficios > *', '.lista-pasos > *',
-    '.productos > *', '.rejilla-productos > *', '.paradas > *', '.gruas-lista > *'
+    '.productos > *', '.rejilla-productos > *', '.paradas > *', '.gruas-lista > *',
+    '.seccion-cabecera', '.acordeones > *', '.bloque-detalle', '.resena-publicacion', '.indicador',
+    '.pie-rejilla > *', '.tasa-dia .contenedor > *', '.mis-reservas-lista > *', '.lista-reservas > *'
 ].join(', ');
 
 function iniciarApariciones() {
@@ -1259,6 +1261,23 @@ function iniciarApariciones() {
 }
 
 document.addEventListener('DOMContentLoaded', iniciarApariciones);
+
+/**
+ * Onda al pulsar botones: un círculo claro que crece desde el punto donde se
+ * tocó. Solo decorativo; no cambia lo que hace el botón.
+ */
+document.addEventListener('pointerdown', (e) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const boton = e.target.closest('.btn-primario, .btn-rojo, .btn-claro, .btn-outline');
+    if (!boton || boton.disabled) return;
+    const caja = boton.getBoundingClientRect();
+    const onda = document.createElement('span');
+    const lado = Math.max(caja.width, caja.height) * 2;
+    onda.className = 'onda';
+    onda.style.cssText = `width:${lado}px;height:${lado}px;left:${e.clientX - caja.left - lado / 2}px;top:${e.clientY - caja.top - lado / 2}px`;
+    boton.appendChild(onda);
+    onda.addEventListener('animationend', () => onda.remove());
+});
 
 
 /* ----------------------------------------------------------------------------

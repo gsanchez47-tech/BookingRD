@@ -47,7 +47,7 @@
     --dom-red: #CE1126;
     --dom-white: #F8F5EF;
     --caribe: #00B4D8;
-    --caribe-deep: #0077A8;
+    --caribe-deep: #00668F;   /* contraste AA también sobre fondos turquesa claros */
     --jungle: #2D6A4F;
     --jungle-light: #52B788;
     --sand: #F4A261;
@@ -438,7 +438,16 @@ h2 em {
     line-height: 1.2;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.2s, transform 0.18s ease;
+}
+
+.btn-primario:hover,
+.btn-rojo:hover,
+.btn-claro:hover,
+.btn-outline:hover {
+    transform: translateY(-2px);
 }
 
 /* Botones con degradado y un brillo suave al pasar el cursor. */
@@ -3326,6 +3335,158 @@ button.usuario-chip:focus-visible { outline: none; box-shadow: var(--enfoque); }
     animation: desplegar 0.2s ease-out;
 }
 
+/* ----------------------------------------------------------------------------
+   Animaciones sencillas en todo el sitio (respuesta a lo que hace el usuario)
+   ------------------------------------------------------------------------- */
+
+/* Onda al pulsar un botón (comun.js crea el <span class="onda">). */
+.onda {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+    transform: scale(0);
+    animation: onda 0.55s ease-out forwards;
+}
+
+.btn-outline .onda {
+    background: rgba(0, 48, 135, 0.15);
+}
+
+@keyframes onda {
+    to { transform: scale(1); opacity: 0; }
+}
+
+/* La página entra con un fundido suave. */
+main#contenido {
+    animation: pagina-entra 0.45s ease-out both;
+}
+
+@keyframes pagina-entra {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Enlaces del menú: una línea turquesa crece debajo al pasar el ratón. */
+.nav-principal > a,
+.nav-principal > .nav-item > a {
+    position: relative;
+}
+
+.nav-principal > a::after,
+.nav-principal > .nav-item > a::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--caribe);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.nav-principal > a:hover::after,
+.nav-principal > .nav-item > a:hover::after {
+    transform: scaleX(1);
+}
+
+.nav-principal a[aria-current='page']::after {
+    display: none;
+}
+
+/* Campos de formulario: el borde y un halo aparecen suavemente al enfocar. */
+input,
+select,
+textarea {
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+/* Tarjetas genéricas y elementos de lista se elevan al pasar el ratón. */
+.servicios > li,
+.experiencias > *,
+.combos-lista > *,
+.productos > *,
+.rejilla-productos > *,
+.paradas > *,
+.indicador,
+.acordeon {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+}
+
+.servicios > li:hover,
+.experiencias > *:hover,
+.combos-lista > *:hover,
+.productos > *:hover,
+.rejilla-productos > *:hover,
+.paradas > *:hover,
+.indicador:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 40px -24px rgba(0, 48, 135, 0.45);
+}
+
+/* Fotos dentro de tarjetas: acercamiento lento al pasar el ratón. */
+.servicios img,
+.experiencias img,
+.combos-lista img,
+.productos img,
+.rejilla-productos img,
+.paradas img {
+    transition: transform 0.5s ease;
+}
+
+.servicios > li:hover img,
+.experiencias > *:hover img,
+.combos-lista > *:hover img,
+.productos > *:hover img,
+.rejilla-productos > *:hover img,
+.paradas > *:hover img {
+    transform: scale(1.05);
+}
+
+/* Chips y píldoras de filtro: pequeño salto al elegirlas. */
+.chip,
+.nav-panel-destinos a,
+.asistente-opciones button {
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.chip:active,
+.nav-panel-destinos a:active,
+.asistente-opciones button:active {
+    transform: scale(0.94);
+}
+
+/* Botón del asistente: un latido suave cada pocos segundos para que se note. */
+.asistente-boton:not(.abierto) {
+    animation: asomar 0.6s 1.2s cubic-bezier(0.2, 0.8, 0.3, 1.3) both, latido-suave 3.5s 4s ease-in-out infinite;
+}
+
+@keyframes latido-suave {
+    0%, 86%, 100% { transform: scale(1); }
+    90% { transform: scale(1.1); }
+    94% { transform: scale(0.97); }
+}
+
+/* Corazón de favoritos: un salto al marcarlo. */
+.boton-favorito:active svg,
+.favorito:active svg {
+    animation: salto 0.35s ease;
+}
+
+/* Aviso flotante: entra desde abajo. */
+.aviso-flotante.visible {
+    animation: entrar 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main#contenido,
+    .asistente-boton:not(.abierto) { animation: none; }
+    .btn-primario:hover, .btn-rojo:hover, .btn-claro:hover, .btn-outline:hover { transform: none; }
+}
+
 /* ==========================================================================
    Estilos propios de la página (frontend/estilos/index.css)
    ======================================================================== */
@@ -3353,24 +3514,157 @@ button.usuario-chip:focus-visible { outline: none; box-shadow: var(--enfoque); }
     z-index: 3;
 }
 
-.portada-foto {
+/* Paisajes de fondo: se superponen y el activo aparece con un fundido y un
+   acercamiento lento. Sin degradados: un velo azul noche parejo y sombra en
+   el texto mantienen el contraste sobre cualquier foto. */
+.portada-fotos {
     position: absolute;
     inset: 0;
     z-index: -2;
+    overflow: hidden;
+}
+
+.portada-foto {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 65% center;
+    object-position: 60% center;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 1.4s ease, transform 7.5s linear;
 }
 
-/* Velo azul noche con un resplandor turquesa, como el mar al atardecer. */
+.portada-foto.activa {
+    opacity: 1;
+    transform: scale(1.12);
+}
+
+/* Velo azul noche parejo para que el texto blanco siempre se lea. */
 .portada::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background:
-        rgba(5, 19, 43, 0.5);
+    background: rgba(5, 19, 43, 0.6);
+}
+
+.portada h1,
+.portada-entrada {
+    text-shadow: 0 2px 18px rgba(5, 19, 43, 0.8), 0 1px 3px rgba(5, 19, 43, 0.75);
+}
+
+.portada-entrada {
+    font-weight: 600;
+}
+
+.portada-cifras dt {
+    text-shadow: 0 1px 3px rgba(5, 19, 43, 0.8);
+}
+
+/* Nombre del lugar, puntos y pausa (abajo a la derecha). */
+.portada-lugar {
+    position: absolute;
+    right: max(var(--e-4), calc((100vw - 1200px) / 2));
+    top: var(--e-5);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 8px 6px 14px;
+    border-radius: 999px;
+    background: rgba(5, 19, 43, 0.62);
+    color: #fff;
+    font-size: var(--t-xs);
+    font-weight: 800;
+}
+
+.portada-lugar-nombre {
+    white-space: nowrap;
+}
+
+.portada-lugar-nombre.cambiando {
+    animation: entrar 0.6s ease-out;
+}
+
+.portada-puntos {
+    display: flex;
+    gap: 5px;
+}
+
+.portada-puntos button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.portada-puntos button.activo {
+    width: 22px;
+    background: var(--caribe);
+}
+
+.portada-puntos button:hover {
+    background: #fff;
+}
+
+.portada-pausa {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    cursor: pointer;
+}
+
+.portada-pausa svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.portada-pausa .i-play { display: none; fill: currentColor; stroke-width: 1.5; }
+.portada-pausa[aria-pressed='true'] .i-play { display: block; }
+.portada-pausa[aria-pressed='true'] .i-pausa { display: none; }
+
+@media (max-width: 699px) {
+    .portada-lugar {
+        top: var(--e-3);
+        right: var(--e-3);
+    }
+
+    .portada-lugar-nombre {
+        display: none;
+    }
+}
+
+/* Entrada de la portada al cargar: título, texto y buscador en cascada. */
+.portada-texto > *,
+.portada-buscador,
+.portada-cifras {
+    animation: entrar 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.portada-texto > :nth-child(2) { animation-delay: 0.08s; }
+.portada-texto > :nth-child(3) { animation-delay: 0.16s; }
+.portada-buscador { animation-delay: 0.26s; }
+.portada-cifras { animation-delay: 0.36s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .portada-foto { transition: opacity 0.6s ease; transform: none !important; }
 }
 
 .portada-franja {
@@ -3399,10 +3693,7 @@ button.usuario-chip:focus-visible { outline: none; box-shadow: var(--enfoque); }
 
 .portada h1 em {
     display: block;
-    background: var(--caribe);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: #6FE3F7;   /* turquesa claro: contraste alto sobre el velo azul */
 }
 
 .portada-entrada {

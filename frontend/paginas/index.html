@@ -4,7 +4,26 @@
     <main id="contenido">
         <!-- 1. Portada: fotografía de playa, buscador y cifras sobre paneles de vidrio -->
         <section class="portada" aria-labelledby="titulo-portada">
-            <img class="portada-foto" src="img/paginas/portada-playa.jpg" alt="" fetchpriority="high">
+            <!-- Paisajes que cambian solos con un fundido (index.js). -->
+            <div class="portada-fotos" id="portada-fotos" aria-hidden="true">
+                <img class="portada-foto activa" src="img/paginas/portada-playa.jpg" alt="" data-lugar="Bahía de Samaná" fetchpriority="high">
+                <img class="portada-foto" data-src="img/paginas/paisaje-bavaro.jpg" alt="" data-lugar="Playa Bávaro, Punta Cana">
+                <img class="portada-foto" data-src="img/paginas/paisaje-juanillo.jpg" alt="" data-lugar="Playa Juanillo, Cap Cana">
+                <img class="portada-foto" data-src="img/paginas/paisaje-cayo-arena.jpg" alt="" data-lugar="Cayo Arena, Montecristi">
+                <img class="portada-foto" data-src="img/paginas/paisaje-playa-rincon.jpg" alt="" data-lugar="Playa Rincón, Samaná">
+                <img class="portada-foto" data-src="img/paginas/paisaje-palafito.jpg" alt="" data-lugar="Los Corales, Punta Cana">
+                <img class="portada-foto" data-src="img/paginas/paisaje-cayo-levantado.jpg" alt="" data-lugar="Cayo Levantado, Samaná">
+                <img class="portada-foto" data-src="img/paginas/paisaje-las-terrenas.jpg" alt="" data-lugar="Las Terrenas desde el aire">
+                <img class="portada-foto" data-src="img/paginas/paisaje-punta-espada.jpg" alt="" data-lugar="Acantilados de Cap Cana">
+                <img class="portada-foto" data-src="img/paginas/paisaje-constanza.jpg" alt="" data-lugar="Valle de Constanza">
+            </div>
+            <div class="portada-lugar" id="portada-lugar">
+                <span class="portada-lugar-nombre" id="portada-lugar-nombre">Bahía de Samaná</span>
+                <span class="portada-puntos" id="portada-puntos"></span>
+                <button type="button" class="portada-pausa" id="portada-pausa" aria-label="Pausar los paisajes" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+                </button>
+            </div>
             <div class="contenedor portada-contenido">
                 <div class="portada-texto">
                     <p class="etiqueta-caribe roja"><span class="bandera-mini" aria-hidden="true"><i></i><b></b></span>República Dominicana</p>
