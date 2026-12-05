@@ -2,6 +2,8 @@
 
 > **Instalar en cualquier PC con Windows:** descarga la rama [`instalador-version-final`](https://github.com/gsanchez47-tech/BookingRD/tree/instalador-version-final) (Code > Download ZIP), descomprímela y haz doble clic en **INSTALAR BookingRD**. También se descarga directo desde https://github.com/gsanchez47-tech/BookingRD/archive/refs/heads/instalador-version-final.zip
 >
+> **Todos los avances, del primero al último:** [AVANCES.md](AVANCES.md)
+>
 > **Avances después del segundo parcial:** capturas de todo lo nuevo en [`docs/avances-version-final`](docs/avances-version-final/README.md).
 
 Plataforma web para buscar y reservar alojamiento y tours en República Dominicana, con combos de hotel y excursiones con descuento, alquiler de autos, equipo de aventura y fotógrafos, la Ruta del Parador con asistencia vial y una tienda de artesanía. Las empresas turísticas publican sus hoteles, villas, tours, equipo y flota; los viajeros los encuentran en 19 destinos, consultan la disponibilidad real y reservan. Proyecto académico.
