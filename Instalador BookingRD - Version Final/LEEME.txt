@@ -1,5 +1,5 @@
-BookingRD - instalador para Windows
-===================================
+Instalador BookingRD - Version final (Windows)
+==============================================
 
 Requisitos: Windows 10 u 11 de 64 bits, internet durante la instalacion
 y unos 3 GB libres en el disco C:.
@@ -7,7 +7,7 @@ y unos 3 GB libres en el disco C:.
 Como instalar
    1. Descomprime el zip (clic derecho > Extraer todo). No lo abras
       sin descomprimir: el instalador no funciona dentro del zip.
-   2. Abre la carpeta BookingRD-Instalador y haz doble clic en
+   2. Abre la carpeta "Instalador BookingRD - Version Final" y haz doble clic en
       "INSTALAR BookingRD".
    3. Pulsa "Si" cuando Windows pida permiso y espera a que diga
       "BookingRD quedo instalado". La pagina se abre sola.
