@@ -1,0 +1,60 @@
+BookingRD - instalador para Windows
+===================================
+
+Requisitos: Windows 10 u 11 de 64 bits, internet durante la instalacion
+y unos 3 GB libres en el disco C:.
+
+Como instalar
+   1. Descomprime el zip (clic derecho > Extraer todo). No lo abras
+      sin descomprimir: el instalador no funciona dentro del zip.
+   2. Abre la carpeta BookingRD-Instalador y haz doble clic en
+      "INSTALAR BookingRD".
+   3. Pulsa "Si" cuando Windows pida permiso y espera a que diga
+      "BookingRD quedo instalado". La pagina se abre sola.
+
+INSTALAR BookingRD   (doble clic, una vez)
+   - Instala BookingRD o actualiza cualquier version anterior a esta.
+   - Pulsa "Si" cuando Windows pida permiso de administrador.
+   - Borra las versiones anteriores del proyecto que haya en esta PC:
+     carpetas, zips, accesos del escritorio, C:\BookingRD viejo y las
+     bases de datos anteriores de SQL Server.
+   - Instala Node.js y SQL Server Express si faltan (necesita internet).
+   - Crea de nuevo la base de datos BookingRD con los datos de ejemplo,
+     comprueba que la aplicacion lee y escribe en ella y abre la pagina.
+   - Al final pregunta si quieres configurar el correo (ver abajo).
+   - Tarda de 3 a 15 minutos (mas si tiene que instalar SQL Server).
+   - Si Windows muestra "Windows protegio su PC", pulsa "Mas informacion"
+     y luego "Ejecutar de todas formas". Tambien puedes abrir
+     datos\actualizar.cmd, que hace exactamente lo mismo.
+
+INICIAR BookingRD   (doble clic, cada vez que quieras usarla)
+   - Abre http://localhost:3000. Deja abierta la ventana negra mientras
+     usas la pagina. Tambien sirve el acceso "BookingRD" del escritorio.
+
+CONFIGURAR BookingRD   (opcional: para que los correos lleguen de verdad)
+   - Sin configurarlo, los correos se guardan en la PC y la pagina muestra
+     "Abrir el correo" para verlos.
+   - Para que lleguen a Gmail necesitas una cuenta de Gmail con la
+     verificacion en dos pasos activada y una "contrasena de aplicacion":
+     https://myaccount.google.com/apppasswords (nombre: BookingRD).
+   - Elige 1 (Gmail), escribe el correo y la contrasena de aplicacion. Manda un
+     correo de prueba y queda listo sin reiniciar. Desde ahi llegan: codigo
+     al registrarse, enlace para la contrasena, codigo para entrar,
+     confirmacion de reserva con foto, aviso a la empresa, recordatorio un
+     dia antes y solicitud de resena.
+   - Las cuentas de ejemplo (@bookingrd.com) no reciben correos reales:
+     para verlo en vivo, crea una cuenta con tu propio correo.
+
+No borres la carpeta "datos": ahi esta la aplicacion.
+
+Cuentas de prueba (tambien en "Cuentas de demostracion" al iniciar sesion)
+   - Administracion: admin@bookingrd.com / Admin123!
+   - Viajero:        cliente@bookingrd.com / Cliente123!
+   - Empresa:        empresa@bookingrd.com / Empresa123!
+
+Tarjetas de prueba (los pagos son una simulacion, no se cobra dinero real)
+   - 4242 4242 4242 4242 aprobada, vence 12/30, CVV 123
+   - 4000 0000 0000 9995 rechazada por fondos insuficientes
+
+Si algo falla, el detalle queda en C:\BookingRD-instalacion.log
+Para quitarla: menu Inicio > BookingRD > Desinstalar BookingRD.
