@@ -1,5 +1,7 @@
 # BookingRD
 
+> **Todos los avances del proyecto, del primero al último (fase 1, segundo parcial y versión final):** [AVANCES.md](AVANCES.md)
+
 Plataforma web de hoteles y actividades turísticas en República Dominicana. Proyecto académico, Fase 1.
 
 | Capa | Tecnología |
